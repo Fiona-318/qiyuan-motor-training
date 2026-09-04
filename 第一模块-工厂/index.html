@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第一幕：实习第一天 / First Day</title>
+  <link rel="stylesheet" href="css/opening.css">
+  <link rel="stylesheet" href="css/cover.css">
+</head>
+<body>
+  <main class="opening-player" id="opening-player">
+    <audio id="bgm-audio" preload="auto" loop>
+      <source src="assets/audio/opening-bgm.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="sfx-audio" preload="auto">
+      <source src="assets/audio/click-sfx.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="loading-screen" id="loading-screen" aria-live="polite">
+      <div class="loading-mark">
+        <span class="loading-ring" aria-hidden="true"></span>
+        <p class="loading-text">LOADING</p>
+      </div>
+    </div>
+
+    <div class="start-screen" id="start-screen" aria-live="polite">
+      <img class="cover-landscape" src="assets/images/01-aerial.jpg" alt="晨光中的启源制造基地" draggable="false">
+      <div class="cover-shade" aria-hidden="true"></div>
+      <header class="cover-brand">
+        <span class="cover-brand-mark" aria-hidden="true">启</span>
+        <div>启源智能驱动装备制造基地<small>QIYUAN · INTELLIGENT MANUFACTURING</small></div>
+      </header>
+      <div class="cover-copy">
+        <p class="cover-kicker">三相异步电动机 · 情境实训</p>
+        <h1><span>从看见工厂，</span><br>到读懂<span class="cover-emphasis">电动机</span></h1>
+        <p class="cover-description">跟随导师走进制造现场，<br>开启你的设备运维实训之旅。</p>
+        <button class="start-trigger" id="start-trigger" type="button">
+          <span class="start-trigger-cn">开启实训</span>
+          <span class="cover-arrow" aria-hidden="true">→</span>
+        </button>
+        <p class="cover-sound-note">建议开启声音，获得完整体验</p>
+      </div>
+      <footer class="cover-footer">
+        <p><span>01</span> 情境导入 <i></i> <span>02</span> 结构认知 <i></i> <span>03</span> 原理探索</p>
+        <small>你的实习第一天，从这里开始。</small>
+      </footer>
+    </div>
+
+    <section class="scene-stage" id="scene-stage" aria-label="第一幕：实习第一天">
+      <div class="scene-layer is-active" id="layer-a" aria-hidden="true">
+        <img src="" alt="" draggable="false">
+      </div>
+      <div class="scene-layer" id="layer-b" aria-hidden="true">
+        <img src="" alt="" draggable="false">
+      </div>
+
+      <div class="scene-vignette" aria-hidden="true"></div>
+
+      <div class="top-controls">
+        <button class="music-button" id="music-button" type="button" aria-label="切换背景音乐">
+          <svg class="control-icon control-icon-music" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              class="music-icon-body"
+              d="M4.8 10.2h3.7l4.9-4v11.6l-4.9-4H4.8z"
+            ></path>
+            <path class="music-icon-wave-1" d="M16 9.3a3.8 3.8 0 0 1 0 5.4"></path>
+            <path class="music-icon-wave-2" d="M18.6 7a7 7 0 0 1 0 10"></path>
+            <path class="music-icon-off" d="M6.2 6.2 17.8 17.8"></path>
+          </svg>
+        </button>
+
+        <button class="sfx-button" id="sfx-button" type="button" aria-label="切换点击音效">
+          <svg class="control-icon control-icon-sfx" viewBox="0 0 24 24" aria-hidden="true">
+            <circle class="sfx-icon-core" cx="12" cy="12" r="2.2"></circle>
+            <path class="sfx-icon-rays" d="M12 5.2v2.2M12 16.6v2.2M5.2 12h2.2M16.6 12h2.2M7.3 7.3l1.6 1.6M15.1 15.1l1.6 1.6M16.7 7.3l-1.6 1.6M8.9 15.1l-1.6 1.6"></path>
+            <path class="sfx-icon-off" d="M6.2 6.2 17.8 17.8"></path>
+          </svg>
+        </button>
+
+        <button class="skip-button" id="skip-button" type="button" aria-label="跳过开场">
+          <span class="cover-skip-label">跳过开场</span>
+          <svg class="control-icon control-icon-skip" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5.5 12h9.3"></path>
+            <path d="M11.8 7.3 17 12l-5.2 4.7"></path>
+            <path d="M18.5 6.8v10.4"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="caption-block caption-block-location" id="location-caption" aria-live="polite">
+        <p class="caption-cn"></p>
+        <p class="caption-en"></p>
+      </div>
+
+      <div class="caption-block caption-block-subtitle" id="subtitle-caption" aria-live="polite">
+        <p class="caption-cn"></p>
+        <p class="caption-en"></p>
+      </div>
+
+      <div class="caption-block caption-block-theme" id="theme-caption" aria-live="polite">
+        <p class="caption-cn"></p>
+        <p class="caption-en"></p>
+      </div>
+
+      <div class="final-panel" id="final-panel">
+        <p class="final-line">现在，属于你的第一次岗位实习即将开始。</p>
+        <button class="enter-button" id="enter-button" type="button">
+          <span>进入基地</span>
+          <span>ENTER BASE</span>
+        </button>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/opening.js"></script>
+</body>
+</html>

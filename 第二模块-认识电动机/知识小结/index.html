@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>认识电动机 · 知识小结</title>
+  <link rel="stylesheet" href="../部件探索/style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+  <div class="page-shell summary-shell">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-icon"><img src="../电机 logo（蓝色）.png" alt="电机图标"></div>
+        <h1 class="topbar-title">认识电动机</h1>
+        <div class="topbar-step">步骤 <strong>5 / 5</strong></div>
+        <span class="topbar-divider"></span>
+        <p class="topbar-section">知识小结</p>
+      </div>
+      <nav class="topbar-actions" aria-label="页面工具">
+        <button class="icon-action" type="button" data-dialog-target="help-dialog">帮助</button>
+        <button class="icon-action" type="button" id="reset-learning">重新学习</button>
+      </nav>
+    </header>
+
+    <main class="mission-layout">
+      <section class="mission-board" aria-labelledby="mission-title">
+        <div class="mission-heading"><h2 id="mission-title">完成四项学习挑战</h2></div>
+        <nav class="mission-tabs" id="mission-tabs" aria-label="小结任务">
+          <button class="mission-tab is-active" type="button" data-task="chain"><span class="tab-index">01</span><strong>知识链排序</strong><i aria-hidden="true"></i></button>
+          <button class="mission-tab" type="button" data-task="parts"><span class="tab-index">02</span><strong>部件功能匹配</strong><i aria-hidden="true"></i></button>
+          <button class="mission-tab" type="button" data-task="scenario"><span class="tab-index">03</span><strong>现场故障处置</strong><i aria-hidden="true"></i></button>
+          <button class="mission-tab" type="button" data-task="future"><span class="tab-index">04</span><strong>前沿运行观察</strong><i aria-hidden="true"></i></button>
+        </nav>
+        <div class="mission-content" id="mission-content" aria-live="polite"></div>
+      </section>
+
+      <aside class="learning-console" aria-labelledby="console-title">
+        <div class="console-heading"><div><p>学习结果</p><h2 id="console-title">评价面板</h2></div><div class="score-ring" aria-label="当前总分"><strong id="score-value">0</strong><span>/ 10</span></div></div>
+        <div class="overall-progress"><div><span>已完成</span><strong><b id="completed-count">0</b> / 4</strong></div><div class="progress-track"><span id="progress-bar"></span></div></div>
+        <section class="dimension-panel" aria-label="能力维度"><h3>能力维度</h3><div id="dimension-list"></div></section>
+        <div class="mentor-note"><img src="../导师形象.png" alt="实训导师"><p id="mentor-message"></p></div>
+        <button class="report-button" id="generate-report" type="button" disabled>完成全部任务后生成评价</button>
+      </aside>
+    </main>
+
+    <footer class="stage-footer"><nav class="stage-track" id="stage-track" aria-label="学习阶段"></nav></footer>
+  </div>
+
+  <dialog class="info-dialog" id="help-dialog">
+    <form method="dialog" class="info-dialog-card">
+      <div class="dialog-header"><h3>任务页使用帮助</h3><button class="dialog-close" aria-label="关闭">×</button></div>
+      <div class="dialog-content"><p>依次完成知识链排序、部件匹配、故障处置和前沿探索。</p><p>排序任务支持鼠标拖动，也可使用卡片上的左右按钮。</p><p>完成四项任务后，可生成知识、实践、前沿和职业素养评价。</p></div>
+    </form>
+  </dialog>
+  <script src="app.js?v=4"></script>
+</body>
+</html>

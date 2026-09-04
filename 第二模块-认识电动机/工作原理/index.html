@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>认识电动机 · 工作原理</title>
+  <link rel="stylesheet" href="../部件探索/style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="compact-map.css?v=1">
+</head>
+<body class="compact-principle">
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-icon"><img src="../电机 logo（蓝色）.png" alt="电机图标"></div>
+        <h1 class="topbar-title">认识电动机</h1>
+        <div class="topbar-step">步骤 <strong>4 / 5</strong></div>
+        <span class="topbar-divider"></span>
+        <p class="topbar-section">工作原理</p>
+      </div>
+      <nav class="topbar-actions">
+        <button class="icon-action" data-dialog-target="help-dialog">帮助</button>
+        <button class="icon-action" id="sound-toggle" aria-pressed="true">声音</button>
+      </nav>
+    </header>
+
+    <main class="content-grid principle-layout">
+      <section class="viewer-panel story-wall">
+        <div class="wall-heading">
+          <div>
+            <p class="section-kicker">沿着能量转换的顺序寻找答案</p>
+            <h2>转子为什么会旋转？</h2>
+          </div>
+          <span class="wall-key">顺着箭头看 · 点击视频播放</span>
+        </div>
+
+        <div class="logic-wall" id="logic-wall">
+          <section class="support-lane" aria-labelledby="support-lane-title">
+            <div class="lane-heading">
+              <span class="lane-mark">基础铺垫</span>
+              <h3 id="support-lane-title">先理解磁场如何产生作用力</h3>
+            </div>
+
+            <article class="story-card story-card--magnet" data-card="magnet" tabindex="0">
+              <div class="card-heading">
+                <span class="card-label">基础回顾</span>
+                <strong>永磁铁的相互作用</strong>
+                <small>磁场能产生推力和拉力</small>
+              </div>
+              <div class="mini-player">
+                <video class="card-video" muted playsinline preload="metadata">
+                  <source src="永磁铁的相互作用/永磁铁的相互作用-1.mp4" type="video/mp4">
+                </video>
+                <button class="play-mini" type="button" aria-label="播放永磁铁相互作用视频">▶</button>
+              </div>
+            </article>
+
+            <a class="story-card--left-hand" href="https://enjoyphysics.cn/Article2287" target="_blank" rel="noopener noreferrer">
+              <span class="card-label">拓展 · 左手定则</span>
+              <strong>通电导体在磁场中的运动</strong>
+              <small>受力方向怎么判断？</small>
+              <span class="link-arrow">↗</span>
+            </a>
+          </section>
+
+          <section class="causal-lane" aria-labelledby="causal-lane-title">
+            <div class="lane-heading lane-heading--main">
+              <span class="lane-mark">主因果链</span>
+              <h3 id="causal-lane-title">电能如何一步步转化为机械运动</h3>
+            </div>
+
+            <div class="chain-track">
+              <article class="story-card story-card--electro" data-card="electromagnet" tabindex="0">
+                <div class="step-tag"><span>01</span><small>电流产生磁场</small></div>
+                <div class="card-heading">
+                  <span class="card-label">电磁基础</span>
+                  <strong>电生磁</strong>
+                  <small>通电线圈会产生磁场</small>
+                </div>
+                <div class="mini-player">
+                  <video class="card-video" muted playsinline preload="metadata">
+                    <source src="电磁铁的相互作用/电磁铁的相互作用-1.mp4" type="video/mp4">
+                  </video>
+                  <button class="play-mini" type="button" aria-label="播放电生磁视频">▶</button>
+                </div>
+              </article>
+
+              <article class="story-card story-card--field" data-card="field" tabindex="0">
+                <div class="step-tag"><span>02</span><small>三相磁场旋转</small></div>
+                <div class="card-heading">
+                  <span class="card-label">直接原因</span>
+                  <strong>旋转磁场</strong>
+                  <small>三相电让合成磁场连续转动</small>
+                </div>
+                <div class="mini-player">
+                  <video class="card-video" muted playsinline preload="metadata">
+                    <source src="旋转磁场/旋转磁场-1.mp4" type="video/mp4">
+                  </video>
+                  <button class="play-mini" type="button" aria-label="播放旋转磁场视频">▶</button>
+                </div>
+              </article>
+
+              <article class="story-card story-card--rotor is-active" data-card="rotor" tabindex="0">
+                <div class="step-tag"><span>03</span><small>输出机械动力</small></div>
+                <div class="card-heading">
+                  <span class="card-label">核心结论</span>
+                  <strong>转子旋转的秘诀</strong>
+                  <small>旋转磁场带动转子，转轴输出动力</small>
+                </div>
+                <div class="mini-player">
+                  <video class="card-video" muted playsinline preload="metadata">
+                    <source src="转子旋转的秘诀/转子旋转的秘诀-1.mp4" type="video/mp4">
+                  </video>
+                  <button class="play-mini" type="button" aria-label="播放转子旋转的秘诀视频">▶</button>
+                </div>
+              </article>
+            </div>
+
+            <div class="detail-row">
+              <article class="story-card story-card--detail" data-card="field-detail" tabindex="0">
+                <div class="card-heading">
+                  <span class="card-label">02 的补充 · 再看一遍</span>
+                  <strong>旋转磁场详解</strong>
+                  <small>再观察三相绕组依次通电的变化</small>
+                </div>
+                <div class="mini-player">
+                  <video class="card-video" muted playsinline preload="metadata">
+                    <source src="再次详解旋转磁场/再次详解旋转磁场-1.mp4" type="video/mp4">
+                  </video>
+                  <button class="play-mini" type="button" aria-label="播放旋转磁场详解视频">▶</button>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <aside class="mentor-panel principle-mentor">
+        <div class="mentor-panel-header">
+          <h2 class="mentor-title">导师指导</h2>
+          <span class="mentor-progress" id="progress-copy">先看核心结论</span>
+        </div>
+        <div class="mentor-intro">
+          <div class="mentor-avatar"><img src="../导师形象.png" alt="实训导师"></div>
+          <div class="mentor-speech"><p id="mentor-speech">先记住这条主线：三相电让磁场转起来，旋转磁场再带动转子转起来。</p></div>
+        </div>
+        <section class="mentor-card learning-card">
+          <div class="learning-card-top">
+            <p class="mentor-task-label">当前结论</p>
+            <span class="observation-badge" id="current-tag">核心结论</span>
+          </div>
+          <p class="principle-statement" id="principle-statement">旋转磁场是转子旋转的直接原因。</p>
+          <div class="chain-list">
+            <div class="chain-item is-reached" data-number="1">电流产生磁场</div>
+            <div class="chain-item is-reached" data-number="2">三相电形成旋转磁场</div>
+            <div class="chain-item is-reached" data-number="3">旋转磁场带动转子</div>
+            <div class="chain-item is-reached" data-number="4">转轴输出机械动力</div>
+          </div>
+        </section>
+        <a class="principle-interaction-link" href="原理互动.html">
+          <span>进入原理互动<small>观察旋转磁场，完成一次判断</small></span>
+          <span>→</span>
+        </a>
+        <a class="rule-link" href="https://enjoyphysics.cn/Article2287" target="_blank" rel="noopener noreferrer">
+          <span class="rule-link-icon">↗</span>
+          <span><strong>左手定则，仅作参考</strong><small>理解通电导体受力方向，不是本页主线</small></span>
+        </a>
+      </aside>
+    </main>
+
+    <footer class="stage-footer"><div class="stage-track" id="stage-track"></div></footer>
+  </div>
+
+  <dialog class="info-dialog" id="help-dialog">
+    <form method="dialog" class="info-dialog-card">
+      <div class="dialog-header"><h3>学习帮助</h3><button class="dialog-close">×</button></div>
+      <div class="dialog-content">
+        <p>按上方 01、02、03 的顺序观看主线视频；下方保留基础回顾和拓展参考。</p>
+        <p>“旋转磁场详解”是步骤 02 的补充内容，可在需要时观看。</p>
+        <p>左手定则是辅助参考，不是本页主线。</p>
+      </div>
+    </form>
+  </dialog>
+  <script src="app.js?v=5"></script>
+</body>
+</html>

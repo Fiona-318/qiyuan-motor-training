@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>认识电动机 · 装配示范</title>
+  <link rel="stylesheet" href="../../部件探索/style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-icon"><img src="../../电机 logo（蓝色）.png" alt="电机图标"></div>
+        <h1 class="topbar-title">认识电动机</h1>
+        <div class="topbar-step">步骤 <strong>3 / 5</strong></div>
+        <span class="topbar-divider" aria-hidden="true"></span>
+        <p class="topbar-section">装配示范</p>
+      </div>
+      <nav class="topbar-actions" aria-label="顶部工具">
+        <button class="icon-action" type="button" data-dialog-target="help-dialog" aria-label="帮助">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.6 9.3a2.65 2.65 0 1 1 4.5 1.9c-.9.86-1.55 1.42-1.55 2.65"></path><path d="M12 17.5h.01"></path></svg>
+          <span>帮助</span>
+        </button>
+        <button class="icon-action" id="sound-toggle" type="button" aria-label="声音开关" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.8 10.1h3.5L12.8 6v12l-4.5-4.1H4.8Z"></path><path class="sound-wave" d="M16 9.3a3.7 3.7 0 0 1 0 5.3"></path><path class="sound-wave" d="M18.6 7a7 7 0 0 1 0 10"></path><path class="sound-off" d="M6.2 6.2 17.8 17.8"></path></svg>
+          <span>声音</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="content-grid video-learning-grid">
+      <section class="viewer-panel video-viewer" aria-labelledby="lesson-title">
+        <div class="lesson-heading">
+          <div>
+            <p class="lesson-kicker">装配关系 · 观看示范</p>
+            <h2 id="lesson-title">三相异步电动机装配流程</h2>
+          </div>
+          <div class="lesson-state" id="lesson-state"><span class="state-dot" aria-hidden="true"></span><strong>等待观看</strong></div>
+        </div>
+
+        <div class="video-stage">
+          <div class="video-frame-shell">
+            <video id="assembly-lesson-video" class="lesson-video" src="装配视频-1.mp4" controls playsinline preload="metadata" aria-label="三相异步电动机装配示范视频"></video>
+          </div>
+        </div>
+
+        <div class="watch-status" aria-live="polite">
+          <div class="watch-progress-copy">
+            <span id="progress-label">观看进度 0%</span>
+            <span id="time-label">00:00 / --:--</span>
+          </div>
+          <div class="watch-progress-track" aria-hidden="true"><span id="watch-progress-fill"></span></div>
+          <button class="watch-control" id="watch-control" type="button">开始观看</button>
+        </div>
+      </section>
+
+      <aside class="mentor-panel video-mentor">
+        <div class="mentor-panel-header">
+          <h2 class="mentor-title">导师指导</h2>
+          <div class="mentor-progress-row">
+            <div class="mentor-progress-copy mentor-progress-copy--stacked">
+              <span class="mentor-progress-label">视频学习进度</span>
+              <div class="mentor-progress-inline"><span class="mentor-progress" id="mentor-progress">未开始</span><span class="mentor-progress-tip" id="mentor-progress-tip">完成后解锁练习</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mentor-intro video-mentor-intro">
+          <div class="mentor-avatar"><img src="../../导师形象.png" alt="实训导师"></div>
+          <div class="mentor-speech"><p id="mentor-speech">先观看完整装配示范。注意每个零件为什么要按这个顺序安装，稍后你将亲自完成装配。</p></div>
+        </div>
+
+        <section class="mentor-card observation-card">
+          <div class="mentor-task-head"><p class="mentor-task-label">观看任务：</p><p class="mentor-task-value">记住装配顺序</p></div>
+          <ol class="observation-list">
+            <li><span>01</span><div><strong>看顺序</strong><p>观察定子、转子、轴承、端盖与风扇的先后关系。</p></div></li>
+            <li><span>02</span><div><strong>看定位</strong><p>留意转轴、轴承和端盖如何共同保证同轴安装。</p></div></li>
+            <li><span>03</span><div><strong>看防护</strong><p>理解风扇与风扇罩为什么安排在最后安装。</p></div></li>
+          </ol>
+        </section>
+
+        <section class="lesson-next-card" id="lesson-next-card">
+          <span class="next-lock" id="next-lock" aria-hidden="true">锁</span>
+          <div><strong id="next-title">装配练习尚未解锁</strong><p id="next-copy">请将示范视频观看至结尾。</p></div>
+          <button id="enter-assembly" type="button" disabled>进入装配练习 <span aria-hidden="true">→</span></button>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="stage-footer"><div class="stage-track" id="stage-track"></div></footer>
+  </div>
+
+  <dialog class="info-dialog" id="help-dialog">
+    <form method="dialog" class="info-dialog-card">
+      <div class="dialog-header"><h3>视频学习帮助</h3><button class="dialog-close" type="submit" aria-label="关闭">×</button></div>
+      <div class="dialog-content"><p>1. 点击“开始观看”或视频画面开始播放。</p><p>2. 重点观察各零件的装配顺序、定位方式和防护关系。</p><p>3. 视频播放至结尾后，“进入装配练习”按钮会自动解锁。</p></div>
+    </form>
+  </dialog>
+  <script src="app.js?v=2"></script>
+</body>
+</html>

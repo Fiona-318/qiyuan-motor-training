@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>认识电动机 · 原理互动</title>
+  <link rel="stylesheet" href="../部件探索/style.css?v=3">
+  <link rel="stylesheet" href="interaction.css?v=2">
+</head>
+<body>
+  <div class="page-shell interaction-shell">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-icon"><img src="../电机 logo（蓝色）.png" alt="电机图标"></div>
+        <h1 class="topbar-title">认识电动机</h1>
+        <div class="topbar-step">步骤 <strong>4 / 5</strong></div>
+        <span class="topbar-divider"></span>
+        <p class="topbar-section">工作原理 · 互动验证</p>
+      </div>
+      <nav class="topbar-actions" aria-label="页面导航">
+        <a class="text-link" href="index.html">← 返回原理页</a>
+        <button class="icon-action" type="button" data-dialog-target="help-dialog">帮助</button>
+      </nav>
+    </header>
+
+    <main class="interaction-main">
+      <section class="experiment-panel" aria-labelledby="experiment-title">
+        <div class="experiment-heading">
+          <div>
+            <p class="section-label">旋转磁场观察器</p>
+            <h2 id="experiment-title">三个时刻，磁场方向发生了什么变化？</h2>
+          </div>
+          <div class="observe-count"><strong id="observe-count">0</strong> / 3 已观察</div>
+        </div>
+
+        <div class="motor-lab" id="motor-lab" style="--field-angle: 0deg; --rotor-angle: -18deg;">
+          <div class="lab-note lab-note-a">A 相绕组</div>
+          <div class="lab-note lab-note-b">B 相绕组</div>
+          <div class="lab-note lab-note-c">C 相绕组</div>
+          <div class="stator-ring" aria-label="三相绕组和转子示意图">
+            <span class="coil coil-a coil-a-1">A</span><span class="coil coil-a coil-a-2">A</span>
+            <span class="coil coil-b coil-b-1">B</span><span class="coil coil-b coil-b-2">B</span>
+            <span class="coil coil-c coil-c-1">C</span><span class="coil coil-c coil-c-2">C</span>
+            <div class="rotation-path"><span>旋转方向</span></div>
+            <div class="field-axis">
+              <span class="pole pole-s">S</span>
+              <span class="axis-caption">合成磁场轴</span>
+              <span class="pole pole-n">N</span>
+            </div>
+            <div class="rotor"><i></i><b>转子</b></div>
+          </div>
+          <div class="direction-key"><span></span> N–S 合成磁轴 <i></i> 转子跟随方向</div>
+        </div>
+
+        <div class="moment-readout" aria-live="polite">
+          <span id="moment-index">等待选择</span>
+          <strong id="moment-title">点击右侧任一时刻开始观察</strong>
+          <p id="moment-copy">比较三个时刻的箭头方向，不需要计算电流大小。</p>
+        </div>
+      </section>
+
+      <aside class="challenge-panel" aria-labelledby="challenge-title">
+        <div class="challenge-heading">
+          <span>观察任务</span>
+          <h2 id="challenge-title">切换三个时刻</h2>
+          <p>注意蓝色磁场箭头的方向变化。</p>
+        </div>
+
+        <div class="moment-controls" role="group" aria-label="选择观察时刻">
+          <button class="moment-button" type="button" data-moment="0"><span>01</span><strong>时刻 t₁</strong><small>观察磁场位置</small></button>
+          <button class="moment-button" type="button" data-moment="1"><span>02</span><strong>时刻 t₂</strong><small>继续向前变化</small></button>
+          <button class="moment-button" type="button" data-moment="2"><span>03</span><strong>时刻 t₃</strong><small>完成一组观察</small></button>
+        </div>
+
+        <div class="observation-card">
+          <div class="observation-card-top"><span>当前观察</span><strong id="side-angle">等待开始</strong></div>
+          <div class="time-flow" aria-label="磁场方向变化进度">
+            <span data-flow-step="0">t₁</span><i>→</i><span data-flow-step="1">t₂</span><i>→</i><span data-flow-step="2">t₃</span>
+          </div>
+          <h3 id="side-result">合成磁轴尚未移动</h3>
+          <p id="side-detail">选择任一时刻，观察 N–S 磁轴如何改变方向。</p>
+          <button class="auto-button" id="auto-play" type="button">▶ 连续演示三个时刻</button>
+        </div>
+
+        <section class="prediction" id="prediction" aria-disabled="true">
+          <div class="prediction-title"><span>完成观察后回答</span><strong>三个时刻连续循环，转子会怎样？</strong></div>
+          <div class="answer-list">
+            <button type="button" data-answer="follow" disabled>跟随磁场同向连续旋转</button>
+            <button type="button" data-answer="still" disabled>停在原位保持不动</button>
+            <button type="button" data-answer="reverse" disabled>始终反向旋转</button>
+          </div>
+          <p class="answer-feedback" id="answer-feedback" aria-live="polite">请先观察全部三个时刻。</p>
+          <a class="summary-button is-locked" id="summary-link" href="../知识小结/index.html" aria-disabled="true">进入知识小结 <span>→</span></a>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="stage-footer interaction-stage-footer"><div class="stage-track" id="stage-track"></div></footer>
+  </div>
+
+  <dialog class="info-dialog" id="help-dialog">
+    <form method="dialog" class="info-dialog-card">
+      <div class="dialog-header"><h3>互动帮助</h3><button class="dialog-close" aria-label="关闭">×</button></div>
+      <div class="dialog-content"><p>依次点击三个时刻，观察合成磁场箭头的位置。</p><p>三个时刻全部观察后，选择你对转子运动的判断。</p></div>
+    </form>
+  </dialog>
+  <script src="interaction.js?v=2"></script>
+</body>
+</html>

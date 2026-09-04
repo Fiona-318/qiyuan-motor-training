@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第三幕：探索工厂 / Explore Factory</title>
+  <link rel="stylesheet" href="css/scene-controls.css">
+  <link rel="stylesheet" href="css/explore.css">
+</head>
+<body>
+  <main
+    class="explore-scene"
+    id="explore-scene"
+    data-view="landing"
+    data-scene-controls
+    data-skip-custom="true"
+    data-skip-target="../第二模块-认识电动机/index.html"
+    data-bgm-volume="0.24"
+  >
+    <audio id="bgm-audio" preload="auto" loop>
+      <source src="../第三幕/第三幕音频.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="sfx-audio" preload="auto">
+      <source src="assets/audio/click-sfx.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="scene-backdrop" aria-hidden="true"></div>
+
+    <div class="top-controls">
+      <button class="music-button" id="music-button" type="button" aria-label="切换背景音乐">
+        <svg class="control-icon control-icon-music" viewBox="0 0 24 24" aria-hidden="true">
+          <path class="music-icon-body" d="M4.8 10.2h3.7l4.9-4v11.6l-4.9-4H4.8z"></path>
+          <path class="music-icon-wave-1" d="M16 9.3a3.8 3.8 0 0 1 0 5.4"></path>
+          <path class="music-icon-wave-2" d="M18.6 7a7 7 0 0 1 0 10"></path>
+          <path class="music-icon-off" d="M6.2 6.2 17.8 17.8"></path>
+        </svg>
+      </button>
+
+      <button class="sfx-button" id="sfx-button" type="button" aria-label="切换点击音效">
+        <svg class="control-icon control-icon-sfx" viewBox="0 0 24 24" aria-hidden="true">
+          <circle class="sfx-icon-core" cx="12" cy="12" r="2.2"></circle>
+          <path class="sfx-icon-rays" d="M12 5.2v2.2M12 16.6v2.2M5.2 12h2.2M16.6 12h2.2M7.3 7.3l1.6 1.6M15.1 15.1l1.6 1.6M16.7 7.3l-1.6 1.6M8.9 15.1l-1.6 1.6"></path>
+          <path class="sfx-icon-off" d="M6.2 6.2 17.8 17.8"></path>
+        </svg>
+      </button>
+
+      <button class="skip-button" id="skip-button" type="button" aria-label="跳过当前场景" title="跳过当前场景">
+        <svg class="control-icon control-icon-skip" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5.5 12h9.3"></path>
+          <path d="M11.8 7.3 17 12l-5.2 4.7"></path>
+          <path d="M18.5 6.8v10.4"></path>
+        </svg>
+      </button>
+    </div>
+
+    <section class="scene-frame">
+      <button class="back-button" id="back-button" type="button" hidden aria-label="返回地图页面">
+        <span aria-hidden="true">←</span>
+        <span>返回地图</span>
+      </button>
+
+      <div class="stage-shell">
+        <header class="scene-header">
+          <div class="scene-header-copy">
+            <p class="scene-header-cn">第三幕 · 探索工厂</p>
+            <p class="scene-header-en">SCENE 03 / EXPLORE FACTORY</p>
+          </div>
+        </header>
+
+        <section class="stage-view is-active" data-view-panel="landing" aria-label="综合管理中心">
+          <img class="stage-image" src="../第三幕/综合管理中心-更正.png" alt="综合管理中心">
+
+          <button
+            class="hotspot hotspot-enter-map"
+            id="enter-map-hotspot"
+            type="button"
+            aria-label="点击进入基地平面图"
+          >
+            <span class="hotspot-ripple"></span>
+            <span class="hotspot-core"></span>
+          </button>
+
+          <div class="view-caption">
+            <p class="view-caption-tag">综合管理中心 / COMMAND CENTER</p>
+            <p class="view-caption-text">点击大屏地图，进入基地平面图并继续探索。</p>
+          </div>
+        </section>
+
+        <section class="stage-view" data-view-panel="map" aria-label="基地平面图">
+          <img class="stage-image" src="../第三幕/基地平面图-全屏.png" alt="基地平面图（包含所在位置）">
+
+          <button
+            class="map-hotspot is-command"
+            type="button"
+            data-action="command"
+            data-name="综合管理中心"
+            style="left: 40.8%; top: 60.2%; width: 18.2%; height: 16.4%;"
+            aria-label="查看综合管理中心内部各区域世界观图"
+          ></button>
+
+          <button
+            class="map-hotspot is-workshop"
+            type="button"
+            data-action="workshop"
+            data-name="智能装配车间"
+            style="left: 12.4%; top: 10.6%; width: 21.6%; height: 21%;"
+            aria-label="查看智能装配车间内部视频"
+          ></button>
+
+          <button
+            class="map-hotspot is-restricted"
+            type="button"
+            data-action="restricted"
+            data-name="驱动设备实训中心"
+            style="left: 39.6%; top: 10.8%; width: 19.2%; height: 19.5%;"
+            aria-label="驱动设备实训中心，当前权限不够"
+          ></button>
+
+          <button
+            class="map-hotspot is-restricted"
+            type="button"
+            data-action="restricted"
+            data-name="动力中心"
+            style="left: 62.3%; top: 10.5%; width: 18.3%; height: 19.8%;"
+            aria-label="动力中心，当前权限不够"
+          ></button>
+
+          <button
+            class="map-hotspot is-restricted"
+            type="button"
+            data-action="restricted"
+            data-name="电气控制中心"
+            style="left: 11.6%; top: 42.6%; width: 21.2%; height: 20.4%;"
+            aria-label="电气控制中心，当前权限不够"
+          ></button>
+
+          <button
+            class="map-hotspot is-restricted"
+            type="button"
+            data-action="restricted"
+            data-name="设备诊断中心"
+            style="left: 40.4%; top: 42.2%; width: 18.6%; height: 20%;"
+            aria-label="设备诊断中心，当前权限不够"
+          ></button>
+
+          <button
+            class="map-hotspot is-restricted"
+            type="button"
+            data-action="restricted"
+            data-name="仓储与维修中心"
+            style="left: 63.4%; top: 42.6%; width: 21.6%; height: 20.5%;"
+            aria-label="仓储与维修中心，当前权限不够"
+          ></button>
+
+          <div class="view-caption is-compact">
+            <p class="view-caption-tag">基地平面图 / BASE MAP</p>
+            <p class="view-caption-text">点击综合管理中心查看内部世界观图，点击智能装配车间查看车间内部视频。</p>
+          </div>
+        </section>
+
+        <section class="stage-view" data-view-panel="command" aria-label="综合管理中心内部各区域世界观图">
+          <img class="stage-image" src="../第三幕/综合管理中心内部各区域世界观图.png" alt="综合管理中心内部各区域世界观图">
+
+          <div class="view-caption is-compact">
+            <p class="view-caption-tag">综合管理中心内部各区域世界观图</p>
+            <p class="view-caption-text">左上角可返回基地地图，继续探索其他区域。</p>
+          </div>
+        </section>
+
+        <section class="stage-view stage-view-video" data-view-panel="workshop" aria-label="智能装配车间内部视频">
+          <video
+            class="stage-video"
+            id="workshop-video"
+            controls
+            playsinline
+            preload="metadata"
+          >
+            <source src="../第三幕/装配车间新视频.mp4" type="video/mp4">
+          </video>
+
+          <div class="video-note">
+            <p>点击播放控件可查看智能装配车间内部视频。</p>
+          </div>
+
+          <div class="workshop-mentor-bubble" id="workshop-mentor-bubble" aria-live="polite">
+            <p class="workshop-mentor-tag">导师 / MENTOR</p>
+            <p
+              class="workshop-mentor-text"
+              id="workshop-mentor-text"
+              data-full-text="这里是基地的智能装配车间。你现在看到的，是车间里最常见的动力设备之一——三相异步电动机。生产线上许多设备的运转，都离不开它提供动力。作为设备运维实习工程师，今后你会经常和它打交道。"
+            ></p>
+          </div>
+
+          <div class="view-caption is-compact">
+            <p class="view-caption-tag">智能装配车间内部</p>
+            <p class="view-caption-text">视频已切换为车间内部视角，左上角可返回基地地图。</p>
+          </div>
+        </section>
+
+        <aside class="permission-card" id="permission-card" aria-live="polite" hidden>
+          <img class="permission-card-image" src="../第三幕/权限不够图片.png" alt="您当前权限不够">
+          <p class="permission-card-text" id="permission-card-text">当前区域权限不足</p>
+        </aside>
+
+        <section class="mentor-guide" id="mentor-guide" aria-live="polite" hidden>
+          <p class="mentor-guide-tag">导师引导 / MENTOR GUIDE</p>
+          <p class="mentor-guide-text">
+            导师：你的工牌现在只有一级巡检权限，完成岗位任务后，系统会逐步开放相应区域，走，我们先去实训中心认识一下三相异步电动机。
+          </p>
+          <a class="mentor-guide-button" href="../第二模块-认识电动机/index.html" aria-label="前往实训中心">
+            <span>前往实训中心</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/scene-controls.js"></script>
+  <script src="js/explore.js"></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>认识电动机 · 整体认知</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-icon">
+          <img src="../电机 logo（蓝色）.png" alt="电机图标">
+        </div>
+        <h1 class="topbar-title">认识电动机</h1>
+        <div class="topbar-step">步骤 <strong>1 / 5</strong></div>
+        <span class="topbar-divider" aria-hidden="true"></span>
+        <p class="topbar-section">整体认识</p>
+      </div>
+
+      <nav class="topbar-actions" aria-label="顶部工具">
+        <button class="icon-action" type="button" data-dialog-target="help-dialog" aria-label="帮助">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M9.6 9.3a2.65 2.65 0 1 1 4.5 1.9c-.9.86-1.55 1.42-1.55 2.65"></path>
+            <path d="M12 17.5h.01"></path>
+          </svg>
+          <span>帮助</span>
+        </button>
+
+        <button class="icon-action" id="sound-toggle" type="button" aria-label="声音开关" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4.8 10.1h3.5L12.8 6v12l-4.5-4.1H4.8Z"></path>
+            <path class="sound-wave" d="M16 9.3a3.7 3.7 0 0 1 0 5.3"></path>
+            <path class="sound-wave" d="M18.6 7a7 7 0 0 1 0 10"></path>
+            <path class="sound-off" d="M6.2 6.2 17.8 17.8"></path>
+          </svg>
+          <span>声音</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="content-grid">
+      <section class="viewer-panel">
+        <div class="viewer-stage" id="viewer-stage">
+          <div class="viewer-canvas">
+            <aside class="viewer-copy-panel">
+              <h2>整体认识</h2>
+              <p class="viewer-copy-text">观察电动机整体外观，了解它的主要结构和功能。</p>
+            </aside>
+
+            <section class="completion-card" id="completion-card" aria-live="polite" hidden>
+              <span class="completion-card-icon" aria-hidden="true">✓</span>
+              <div class="completion-card-copy">
+                <p class="completion-card-title">整体观察已完成</p>
+                <p class="completion-card-text">下一步可以进入“部件探索”。</p>
+              </div>
+              <button class="completion-next-button" id="completion-next-button" type="button">
+                进入部件探索
+                <span aria-hidden="true">→</span>
+              </button>
+            </section>
+
+            <button class="hint-card" id="hint-card" type="button">
+              <span class="hint-card-heading">
+                <span class="hint-card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 3.8a6.8 6.8 0 0 1 4.2 12.15c-.68.53-1.2 1.05-1.49 1.77H9.27c-.3-.72-.81-1.24-1.5-1.77A6.8 6.8 0 0 1 12 3.8Z"></path>
+                    <path d="M9.8 20.2h4.4M10.5 17.8h3"></path>
+                  </svg>
+                </span>
+                <span class="hint-card-title">提示</span>
+              </span>
+              <span class="hint-card-text">
+                点击电动机上的蓝色标记，从不同部位开始观察。
+              </span>
+            </button>
+
+            <div class="observation-scene" id="observation-scene">
+              <img class="scene-backdrop" src="assets/background.png" alt="驱动设备实训中心背景图">
+              <div class="scene-backdrop-mask" aria-hidden="true"></div>
+              <div class="scene-halo" aria-hidden="true"></div>
+
+              <div class="motor-display" aria-hidden="true">
+                <div class="motor-floor-shadow"></div>
+                <div class="motor-floor-ring"></div>
+                <img class="motor-image" src="assets/motor.png" alt="三相异步电动机整机图">
+                <div class="motor-highlight highlight-shaft" data-highlight="shaft"></div>
+                <div class="motor-highlight highlight-terminalBox" data-highlight="terminalBox"></div>
+                <div class="motor-highlight highlight-coolingFins" data-highlight="coolingFins"></div>
+                <div class="motor-highlight highlight-base" data-highlight="base"></div>
+              </div>
+
+              <div class="hotspot-layer" id="hotspot-layer"></div>
+
+              <article class="part-card" id="part-card" hidden>
+                <div class="part-card-index" id="part-card-index">01</div>
+                <div class="part-card-body">
+                  <p class="part-card-title" id="part-card-title">输出轴</p>
+                  <p class="part-card-question" id="part-card-question">动力从哪里输出？</p>
+                  <p class="part-card-desc" id="part-card-desc">动力输出端，用于连接负载设备。</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="question-banner" id="question-banner">
+              <div class="question-banner-copy">
+                <p class="question-banner-label">观察导入</p>
+                <p class="question-banner-title">请观察整机，找到动力输出、进电、散热和固定支撑位置。</p>
+              </div>
+              <button class="question-start-button" id="start-button" type="button">开始观察</button>
+            </div>
+
+            <div class="mentor-feedback" id="mentor-feedback" aria-live="polite" hidden></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="mentor-panel">
+        <div class="mentor-panel-header">
+          <h2 class="mentor-title">导师指导</h2>
+          <div class="mentor-progress-row">
+            <div class="mentor-progress-copy">
+              <span class="mentor-progress" id="mentor-progress">已观察 0 / 4</span>
+              <span class="mentor-progress-tip" id="mentor-progress-tip">未开始</span>
+            </div>
+            <div class="mentor-progress-track" id="mentor-progress-track" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mentor-intro">
+          <div class="mentor-avatar">
+            <img src="../导师形象.png" alt="导师形象">
+          </div>
+          <div class="mentor-speech">
+            <p>欢迎来到电动机学习之旅！我们将一起认识三相异步电动机。</p>
+          </div>
+        </div>
+
+        <section class="mentor-card">
+          <div class="mentor-task-head">
+            <p class="mentor-task-label">当前任务：</p>
+            <p class="mentor-task-value">观察整体外观</p>
+          </div>
+
+          <div class="mentor-task-panel" id="mentor-task-panel">
+            <p class="mentor-task-panel-title">请观察电动机，思考以下问题：</p>
+            <div class="task-list" id="task-list"></div>
+          </div>
+
+        </section>
+
+      </aside>
+    </main>
+
+    <footer class="stage-footer">
+      <div class="stage-track" id="stage-track"></div>
+    </footer>
+  </div>
+
+  <dialog class="info-dialog" id="help-dialog">
+    <form method="dialog" class="info-dialog-card">
+      <div class="dialog-header">
+        <h3>帮助</h3>
+        <button class="dialog-close" type="submit" aria-label="关闭">×</button>
+      </div>
+      <div class="dialog-content">
+        <p>1. 点击画面内的提示或“开始观察”进入观察导入。</p>
+        <p>2. 点击电机四周的蓝色数字标记，查看部位说明。</p>
+        <p>3. 右侧任务会同步勾选并更新进度。</p>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

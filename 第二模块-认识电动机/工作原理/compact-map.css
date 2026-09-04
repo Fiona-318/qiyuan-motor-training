@@ -1,0 +1,160 @@
+/* A compact route map. Existing descriptions remain in the markup and mentor panel. */
+.compact-principle .story-wall {
+  min-height: 0;
+  padding: 16px;
+  gap: 12px;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.compact-principle .wall-heading { align-items: center; }
+.compact-principle .wall-heading .section-kicker { display: none; }
+.compact-principle .wall-key { background: transparent; }
+
+.compact-principle .logic-wall {
+  min-height: 0;
+  padding: 16px;
+  gap: 24px 30px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(158px, 1fr));
+  grid-template-areas: "electro field rotor" "magnet detail reference";
+  overflow: auto;
+  background: radial-gradient(circle at 80% 15%, #eaf7f2, transparent 40%), #f4f8fd;
+}
+
+.compact-principle .support-lane,
+.compact-principle .causal-lane,
+.compact-principle .chain-track,
+.compact-principle .detail-row { display: contents; }
+
+.compact-principle .lane-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.compact-principle .chain-track::before { display: none; }
+.compact-principle .story-card--electro { grid-area: electro; }
+.compact-principle .story-card--field { grid-area: field; }
+.compact-principle .story-card--rotor { grid-area: rotor; }
+.compact-principle .story-card--magnet { grid-area: magnet; }
+.compact-principle .story-card--detail { grid-area: detail; }
+.compact-principle .story-card--left-hand { grid-area: reference; }
+
+.compact-principle .story-card {
+  inset: auto;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 10px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  align-content: stretch;
+  gap: 8px;
+  border-radius: 14px;
+  box-shadow: 0 5px 16px #31577d0c;
+  transform: none;
+}
+
+.compact-principle .story-card:hover,
+.compact-principle .story-card:focus-visible,
+.compact-principle .story-card.is-active {
+  transform: none;
+  border-color: #327cdb;
+  box-shadow: 0 0 0 2px #327cdb20;
+}
+
+.compact-principle .story-card .card-heading { min-width: 0; gap: 3px; }
+.compact-principle .story-card .card-heading strong { font-size: clamp(12px, 1vw, 17px); line-height: 1.4; }
+.compact-principle .story-card .card-heading small,
+.compact-principle .chain-track .card-label,
+.compact-principle .step-tag small { display: none; }
+.compact-principle .story-card .card-label { font-size: 10px; letter-spacing: .02em; }
+.compact-principle .chain-track .card-heading { padding-left: 35px; min-height: 26px; align-content: center; }
+.compact-principle .step-tag { top: 10px; left: 10px; right: auto; }
+.compact-principle .step-tag span { width: 26px; height: 26px; border-radius: 50%; box-shadow: none; font-size: 10px; }
+
+.compact-principle .story-card .mini-player {
+  margin: 0;
+  height: 100%;
+  min-height: 0;
+  width: 100%;
+  aspect-ratio: auto;
+  border-radius: 8px;
+  background: #e9eff6;
+}
+.compact-principle .card-video { object-fit: contain; background: #e9eff6; }
+.compact-principle .chain-track .story-card::after {
+  top: 19px;
+  right: -21px;
+  width: 10px;
+  height: 10px;
+  border-width: 2px;
+}
+.compact-principle .chain-track .story-card::before {
+  content: "";
+  position: absolute;
+  top: 25px;
+  left: calc(100% + 1px);
+  width: 26px;
+  border-top: 2px solid #397fd6;
+}
+.compact-principle .chain-track .story-card:last-child::before { display: none; }
+.compact-principle .story-card--detail::before { height: 24px; }
+.compact-principle .story-card--magnet { border-style: dashed; background: #fff; }
+.compact-principle .story-card--detail { background: #fffaf0; }
+
+.compact-principle .story-card--left-hand {
+  position: relative;
+  inset: auto;
+  width: auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 18px 36px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-left: 2px solid #c6d5e6;
+  border-radius: 0;
+  align-self: center;
+  background: transparent;
+  box-shadow: none;
+}
+.compact-principle .story-card--left-hand strong { font-size: clamp(12px, 1vw, 17px); margin: 0; overflow: visible; }
+.compact-principle .story-card--left-hand small { font-size: 11px; margin: 0; }
+.compact-principle .story-card--left-hand .card-label { font-size: 10px; }
+.compact-principle .story-card--left-hand .link-arrow { font-size: 22px; right: 8px; }
+
+/* Short and narrow viewports scroll naturally instead of cropping lesson content. */
+@media (max-width: 1280px), (max-aspect-ratio: 4/3), (max-height: 720px) {
+  html:has(.compact-principle), body.compact-principle { height: auto; overflow: auto; }
+  .compact-principle .page-shell { height: auto; min-height: 100dvh; grid-template-rows: auto auto auto; }
+  .compact-principle .principle-layout { grid-template-columns: minmax(0, 1fr); }
+  .compact-principle .story-wall { height: 620px; }
+  .compact-principle .principle-mentor { min-height: 0; grid-template-rows: auto auto auto auto auto; }
+}
+
+@media (max-width: 700px) {
+  .compact-principle .story-wall { height: auto; padding: 12px; }
+  .compact-principle .logic-wall {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: "electro" "field" "detail" "rotor" "magnet" "reference";
+    gap: 20px;
+    padding: 12px;
+    overflow: visible;
+  }
+  .compact-principle .story-card .mini-player { height: auto; aspect-ratio: 16 / 9; }
+  .compact-principle .story-card .card-heading strong { font-size: 16px; }
+  .compact-principle .chain-track .story-card::before,
+  .compact-principle .chain-track .story-card::after { display: none; }
+  .compact-principle .story-card--detail::before { display: block; height: 20px; }
+  .compact-principle .story-card--left-hand { padding: 12px 36px 12px 12px; }
+}

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>认识电动机 · 部件探索</title>
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-icon">
+          <img src="../电机 logo（蓝色）.png" alt="电机图标">
+        </div>
+        <h1 class="topbar-title">认识电动机</h1>
+        <div class="topbar-step">步骤 <strong>2 / 5</strong></div>
+        <span class="topbar-divider" aria-hidden="true"></span>
+        <p class="topbar-section">部件探索</p>
+      </div>
+
+      <nav class="topbar-actions" aria-label="顶部工具">
+        <button class="icon-action" type="button" data-dialog-target="help-dialog" aria-label="帮助">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M9.6 9.3a2.65 2.65 0 1 1 4.5 1.9c-.9.86-1.55 1.42-1.55 2.65"></path>
+            <path d="M12 17.5h.01"></path>
+          </svg>
+          <span>帮助</span>
+        </button>
+
+        <button class="icon-action" id="sound-toggle" type="button" aria-label="声音开关" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4.8 10.1h3.5L12.8 6v12l-4.5-4.1H4.8Z"></path>
+            <path class="sound-wave" d="M16 9.3a3.7 3.7 0 0 1 0 5.3"></path>
+            <path class="sound-wave" d="M18.6 7a7 7 0 0 1 0 10"></path>
+            <path class="sound-off" d="M6.2 6.2 17.8 17.8"></path>
+          </svg>
+          <span>声音</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="content-grid">
+      <section class="viewer-panel">
+        <div class="viewer-stage" id="viewer-stage">
+          <div class="viewer-canvas">
+            <aside class="viewer-copy-panel">
+              <h2>部件探索</h2>
+              <p class="viewer-copy-text">在爆炸拆解视图中依次认识关键部件，理解电动机如何由各部分协同工作。</p>
+            </aside>
+
+            <section class="completion-card" id="completion-card" aria-live="polite" hidden>
+              <span class="completion-card-icon" aria-hidden="true">✓</span>
+              <div class="completion-card-copy">
+                <p class="completion-card-title">部件探索已完成</p>
+                <p class="completion-card-text">已解锁下一步“装配关系示范视频”。</p>
+              </div>
+              <button class="completion-next-button" id="completion-next-button" type="button">
+                进入下一步
+                <span aria-hidden="true">→</span>
+              </button>
+            </section>
+
+            <button class="hint-card" id="hint-card" type="button">
+              <span class="hint-card-heading">
+                <span class="hint-card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 3.8a6.8 6.8 0 0 1 4.2 12.15c-.68.53-1.2 1.05-1.49 1.77H9.27c-.3-.72-.81-1.24-1.5-1.77A6.8 6.8 0 0 1 12 3.8Z"></path>
+                    <path d="M9.8 20.2h4.4M10.5 17.8h3"></path>
+                  </svg>
+                </span>
+                <span class="hint-card-title">提示</span>
+              </span>
+              <span class="hint-card-text">
+                跟随导师推荐顺序点击部件，也可以直接在爆炸图中定位目标部件。
+              </span>
+            </button>
+
+            <div class="observation-scene exploration-scene" id="exploration-scene">
+              <img class="scene-backdrop" src="../驱动设备实训中心背景图.png" alt="驱动设备实训中心背景图">
+              <div class="scene-backdrop-mask" aria-hidden="true"></div>
+              <div class="scene-halo" aria-hidden="true"></div>
+
+              <div class="exploded-stage">
+                <div class="scene-viewport" id="scene-viewport">
+                  <img class="scene-explosion-base" src="../电机爆炸视图.png" alt="三相异步电动机爆炸拆解视图">
+                  <div class="focus-overlay-layer" id="focus-overlay-layer" aria-hidden="true"></div>
+                  <div class="hotspot-layer" id="hotspot-layer"></div>
+                </div>
+              </div>
+
+              <article class="part-card detail-card" id="part-card" hidden>
+                <div class="part-card-index" id="part-card-index">01</div>
+                <div class="part-card-body">
+                  <p class="part-card-title" id="part-card-title">定子</p>
+                  <p class="part-card-question" id="part-card-question">它为什么是让电动机转起来的关键？</p>
+                  <p class="detail-desc" id="part-card-detail">产生旋转磁场，是电动机运转的电磁基础。</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="question-banner" id="question-banner">
+              <div class="question-banner-copy">
+                <p class="question-banner-label">导师提问</p>
+                <p class="question-banner-title" id="question-banner-title">电能进入接线盒以后，是如何最终让转轴旋转起来的？</p>
+              </div>
+              <button class="question-start-button" id="start-button" type="button">开始探索</button>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <aside class="mentor-panel">
+        <div class="mentor-panel-header">
+          <h2 class="mentor-title">导师指导</h2>
+          <div class="mentor-progress-row">
+            <div class="mentor-progress-copy mentor-progress-copy--stacked">
+              <span class="mentor-progress-label">部件探索进度</span>
+              <div class="mentor-progress-inline">
+                <span class="mentor-progress" id="mentor-progress">已认识 0 / 8</span>
+                <span class="mentor-progress-tip" id="mentor-progress-tip">未开始</span>
+              </div>
+            </div>
+            <div class="mentor-progress-track mentor-progress-track--eight" id="mentor-progress-track" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mentor-intro">
+          <div class="mentor-avatar">
+            <img src="../导师形象.png" alt="导师形象">
+          </div>
+          <div class="mentor-speech">
+            <p id="mentor-speech-text">刚才我们观察了电动机的外部结构。现在请思考一个问题：电能进入接线盒以后，是如何最终让转轴旋转起来的？想找到答案，我们需要先认识电动机内部的关键部件。</p>
+          </div>
+        </div>
+
+        <section class="mentor-card">
+          <div class="mentor-task-head">
+            <p class="mentor-task-label">当前任务：</p>
+            <p class="mentor-task-value">请完成部件探索</p>
+          </div>
+
+          <div class="mentor-task-panel" id="mentor-task-panel">
+            <div class="task-list task-list--compact" id="task-list"></div>
+          </div>
+
+        </section>
+      </aside>
+    </main>
+
+    <footer class="stage-footer">
+      <div class="stage-track" id="stage-track"></div>
+    </footer>
+  </div>
+
+  <dialog class="info-dialog" id="help-dialog">
+    <form method="dialog" class="info-dialog-card">
+      <div class="dialog-header">
+        <h3>帮助</h3>
+        <button class="dialog-close" type="submit" aria-label="关闭">×</button>
+      </div>
+      <div class="dialog-content">
+        <p>1. 点击“开始探索”进入爆炸拆解观察。</p>
+        <p>2. 按导师推荐顺序点击关键部件，查看功能与作用。</p>
+        <p>3. 右侧任务会同步更新，全部完成后解锁下一步。</p>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js?v=3"></script>
+</body>
+</html>
