@@ -18,7 +18,7 @@
   grid-template-rows: repeat(2, minmax(158px, 1fr));
   grid-template-areas: "electro field rotor" "magnet detail reference";
   overflow: auto;
-  background: radial-gradient(circle at 80% 15%, #eaf7f2, transparent 40%), #f4f8fd;
+  background: radial-gradient(circle at 80% 15%, #eaf7f2, transparent 40%), #f6fbfb;
 }
 
 .compact-principle .support-lane,
@@ -57,7 +57,7 @@
   align-content: stretch;
   gap: 8px;
   border-radius: 14px;
-  box-shadow: 0 5px 16px #31577d0c;
+  box-shadow: 0 5px 16px #406a6e0c;
   transform: none;
 }
 
@@ -65,8 +65,8 @@
 .compact-principle .story-card:focus-visible,
 .compact-principle .story-card.is-active {
   transform: none;
-  border-color: #327cdb;
-  box-shadow: 0 0 0 2px #327cdb20;
+  border-color: #53afba;
+  box-shadow: 0 0 0 2px #53afba20;
 }
 
 .compact-principle .story-card .card-heading { min-width: 0; gap: 3px; }
@@ -86,9 +86,9 @@
   width: 100%;
   aspect-ratio: auto;
   border-radius: 8px;
-  background: #e9eff6;
+  background: #ecf3f3;
 }
-.compact-principle .card-video { object-fit: contain; background: #e9eff6; }
+.compact-principle .card-video { object-fit: contain; background: #ecf3f3; }
 .compact-principle .chain-track .story-card::after {
   top: 19px;
   right: -21px;
@@ -102,7 +102,7 @@
   top: 25px;
   left: calc(100% + 1px);
   width: 26px;
-  border-top: 2px solid #397fd6;
+  border-top: 2px solid #58adb7;
 }
 .compact-principle .chain-track .story-card:last-child::before { display: none; }
 .compact-principle .story-card--detail::before { height: 24px; }
@@ -121,7 +121,7 @@
   justify-content: center;
   gap: 8px;
   border: 0;
-  border-left: 2px solid #c6d5e6;
+  border-left: 2px solid #ccdee0;
   border-radius: 0;
   align-self: center;
   background: transparent;
